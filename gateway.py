@@ -7,7 +7,7 @@ Serves Guilherme Lira's interactive demos and executive deck behind a single HTT
   - /pulse/         -> SnowPulse Intelligence (FSI / BACEN 4.966 / LGPD)
   - /solis/         -> Solis Ops Ledger (Omnichannel Retail / ML & AISQL)
   - /shield/        -> SnowShield Enclave (Cross-Cloud Clean Room / AWS x GCP)
-  - /deck/          -> 12-Slide Interactive Executive Deck + PDF download
+  - /deck/          -> 11-Slide Interactive Executive Deck + PDF download
   - /healthz        -> Liveness probe (200 JSON when all upstreams are ready)
 
 Security posture:

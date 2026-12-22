@@ -6,7 +6,9 @@ A public, clickable portfolio of interactive enterprise pre-sales prototypes, ex
 
 ---
 
-## Featured Suite: Snowflake AI Data Cloud (3 Demos + 12-Slide Deck)
+**Live Demo Hub (Free Tier):** https://guilherme-lira-portfolio.onrender.com/ *(may take ~30s to wake up on first visit)*
+
+## Featured Suite: Snowflake AI Data Cloud (3 Demos + 11-Slide Deck)
 
 | Route | Project | Vertical (Synthetic Customer) | Core Capabilities |
 | :--- | :--- | :--- | :--- |
@@ -14,7 +16,7 @@ A public, clickable portfolio of interactive enterprise pre-sales prototypes, ex
 | `/pulse/` | **SnowPulse Intelligence** | Financial Services - Banco Meridiano S.A. | BACEN Res. 4.966 & LGPD credit desk, Cortex-style agent (CFO/CTO lens), Horizon-style RBAC & PII masking diff, read-only SQL lab, bonus *Snow on Snow* GTM Recruiting context pack |
 | `/solis/` | **Solis Ops Ledger** | Omnichannel Retail - Grupo Solis Varejo | High-density margin & stockout ledger (18 stores), simulated POS streaming bursts (`Bronze -> Silver -> Gold`), walk-forward Holt-Winters forecast, replenishment P&L simulator, AISQL VoC signals |
 | `/shield/` | **SnowShield Enclave** | Cross-Cloud Clean Room - AWS x GCP | Zero-egress dual-party collaboration, live `k-anonymity` redaction, cumulative Laplace differential privacy budget, 5-vector LGPD privacy firewall, multi-cloud TCO model |
-| `/deck/` | **Executive Deck (12 Slides)** | Cross-Vertical Keynote | Interactive HTML deck (arrow keys, `G` grid) + [downloadable 12-slide PDF](snowflake-ai-data-cloud/deck/Snowflake_AI_Data_Cloud_Executive_Portfolio_Guilherme_Lira.pdf) |
+| `/deck/` | **Executive Deck (11 Slides)** | Cross-Vertical Keynote | Interactive HTML deck (arrow keys, `G` grid) + [downloadable 11-slide PDF](snowflake-ai-data-cloud/deck/Snowflake_AI_Data_Cloud_Executive_Portfolio_Guilherme_Lira.pdf) |
 
 ### Visual Preview
 
@@ -41,7 +43,7 @@ gateway.py (single port: 8080 local | $PORT on Render | 7860 on HF Spaces)
   |-- /pulse/*     -> 127.0.0.1:18795  snowflake-demo          (DuckDB 1.5.2 + Python BFF)
   |-- /solis/*     -> 127.0.0.1:18796  snowflake-demo-retail   (DuckDB 1.5.2 + Holt-Winters ML)
   |-- /shield/*    -> 127.0.0.1:18797  snowflake-demo-cleanroom(DuckDB 1.5.2 + Laplace DP & Firewall)
-  |-- /deck/*      -> 127.0.0.1:18798  deck                    (12-slide HTML keynote + PDF)
+  |-- /deck/*      -> 127.0.0.1:18798  deck                    (11-slide HTML keynote + PDF)
   `-- /healthz     -> JSON health probe
 ```
 
@@ -98,7 +100,7 @@ Portfolio/
     |-- snowflake-demo/         # SnowPulse Intelligence (FSI)
     |-- snowflake-demo-retail/  # Solis Ops Ledger (Retail)
     |-- snowflake-demo-cleanroom/# SnowShield Enclave (Clean Room)
-    `-- deck/                   # 12-slide HTML deck + external PDF
+    `-- deck/                   # 11-slide HTML deck + external PDF
 ```
 
 ---
