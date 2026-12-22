@@ -1,0 +1,54 @@
+name: meridiano_fsi_credit_risk_model
+description: >
+  Governed semantic model for Banco Meridiano commercial credit exposure,
+  BACEN Res. 4.966 default rates, and zero-copy Apache Iceberg bureau joins.
+
+tables:
+  - name: fsi_loans
+    description: Commercial loan portfolio governed by Horizon Row-Access Policy.
+    base_table:
+      database: MERIDIANO_FSI_DB
+      schema: CORE
+      table: FSI_LOANS
+    dimensions:
+      - name: region
+        synonyms: ["regiao", "geography", "mercado"]
+        expr: REGION
+        data_type: TEXT
+      - name: sector
+        synonyms: ["vertical", "industry", "setor"]
+        expr: SECTOR
+        data_type: TEXT
+      - name: quarter
+        synonyms: ["trimestre", "fiscal_quarter"]
+        expr: QUARTER
+        data_type: TEXT
+    measures:
+      - name: total_exposure_brl
+        synonyms: ["exposicao", "principal", "carteira"]
+        expr: SUM(PRINCIPAL_BRL)
+        data_type: NUMBER
+      - name: default_rate_pct
+        synonyms: ["inadimplencia", "npl", "default_rate"]
+        expr: AVG(IS_DEFAULT) * 100.0
+        data_type: NUMBER
+      - name: provisioned_brl
+        synonyms: ["provisao", "ecl", "pdd"]
+        expr: SUM(PROVISIONED_BRL)
+        data_type: NUMBER
+
+verified_queries:
+  - name: q3_regional_default_ranking
+    question: "What was our commercial loan default rate by region and sector in Q3 2026?"
+    verified_by: "Chief Risk Officer - Credit Analytics"
+    sql: |
+      SELECT
+        region,
+        sector,
+        COUNT(*) AS loan_count,
+        ROUND(SUM(principal_brl) / 1e6, 2) AS exposure_m_brl,
+        ROUND(AVG(is_default) * 100.0, 2) AS default_rate_pct
+      FROM fsi_loans
+      WHERE quarter = '2026-Q3'
+      GROUP BY region, sector
+      ORDER BY default_rate_pct DESC;

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnowPulse Intelligence - Snowflake AI Data Cloud Executive Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Institutional Command Sidebar (Linear / Bloomberg Desk Shell) -->
+    <aside class="top-rail left-rail" aria-label="SnowPulse institutional navigation">
+      <div class="brand-cluster">
+        <div class="brand-mark" id="brand-icon-slot" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-name">SnowPulse</span>
+          <span class="brand-sub">Institutional FSI Desk</span>
+        </div>
+      </div>
+
+      <div class="rail-section-label">Workspaces</div>
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace navigation">
+        <button class="nav-tab active" data-view="cowork" role="tab" aria-selected="true"><span class="nav-idx">01</span><span>CoWork Agent</span></button>
+        <button class="nav-tab" data-view="architecture" role="tab" aria-selected="false"><span class="nav-idx">02</span><span>Architecture &amp; FinOps</span></button>
+        <button class="nav-tab" data-view="sql" role="tab" aria-selected="false"><span class="nav-idx">03</span><span>SQL Lab</span></button>
+        <button class="nav-tab" data-view="ingestion" role="tab" aria-selected="false"><span class="nav-idx">04</span><span>Openflow &amp; RAG</span></button>
+        <button class="nav-tab" data-view="deploy" role="tab" aria-selected="false"><span class="nav-idx">05</span><span>Deploy Pack</span></button>
+      </nav>
+
+      <div class="rail-divider"></div>
+      <div class="rail-section-label">Horizon &amp; Compute</div>
+      <div class="control-cluster">
+        <label class="rail-control">
+          <span class="rail-label">Context Pack</span>
+          <select id="select-pack" aria-label="Context Pack">
+            <option value="fsi">FSI Bank (BR)</option>
+            <option value="snow_on_snow">Snow on Snow (GTM)</option>
+          </select>
+        </label>
+
+        <label class="rail-control">
+          <span class="rail-label">Horizon Role</span>
+          <select id="select-role" aria-label="Snowflake Horizon Role">
+            <option value="ACCOUNTADMIN_CRO">ACCOUNTADMIN_CRO</option>
+            <option value="REGIONAL_RISK_OFFICER_SP">REGIONAL_RISK_OFFICER_SP</option>
+            <option value="FINOPS_AUDITOR">FINOPS_AUDITOR</option>
+          </select>
+        </label>
+
+        <label class="rail-control">
+          <span class="rail-label">Virtual Warehouse</span>
+          <select id="select-warehouse" aria-label="Virtual Warehouse Size">
+            <option value="XS">XS (1 cr/h)</option>
+            <option value="S">S (2 cr/h)</option>
+            <option value="M">M (4 cr/h)</option>
+            <option value="L">L (8 cr/h)</option>
+            <option value="XL">XL (16 cr/h)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="rail-footer">
+        <button class="icon-btn" id="btn-theme" type="button" title="Toggle Snowsight Light / Obsidian Dark"></button>
+        <button class="icon-btn" id="btn-reset" type="button" title="Reset Kiosk Session & Cache"></button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="desk-workspace">
+    <!-- Live Bloomberg-Style Horizon & FinOps Ticker Strip -->
+    <section class="governance-ribbon" aria-label="Active Horizon Policy and FinOps Telemetry">
+      <div class="gov-left">
+        <span class="gov-pill" id="gov-role-badge">ACCOUNTADMIN_CRO</span>
+        <span class="gov-meta" id="gov-rap-meta">RAP: ALL_REGIONS</span>
+        <span class="gov-sep"></span>
+        <span class="gov-meta" id="gov-ddm-meta">DDM: PARTIAL_MASK_SAFE</span>
+      </div>
+      <div class="gov-right">
+        <span class="telemetry-item">FX USD/BRL <strong class="mono-num" id="ribbon-fx">5.8200</strong></span>
+        <span class="gov-sep"></span>
+        <span class="telemetry-item">Result Cache <strong class="mono-num" id="ribbon-cache-hit">0.0%</strong></span>
+        <span class="gov-sep"></span>
+        <span class="telemetry-item">Credits <strong class="mono-num" id="ribbon-credits">0.000000</strong></span>
+      </div>
+    </section>
+
+    <main class="main-canvas">
+      <!-- VIEW 1: COWORK AGENT (EXECUTIVE INTELLIGENCE) -->
+      <section class="view-pane active" id="view-cowork">
+        <div class="hero-strip">
+          <div class="hero-headline-block">
+            <p class="eyebrow" id="hero-eyebrow">BANCO MERIDIANO S.A. - BACEN RES. 4.966 &amp; LGPD AI DATA CLOUD</p>
+            <h1 class="hero-title" id="hero-title">Enterprise Risk &amp; Compliance CoWork</h1>
+          </div>
+          <div class="hero-status-block">
+            <span class="status-dot"></span>
+            <span class="hero-status-text" id="hero-live-path">3-Layer Path: Cloud Services -> Virtual WH (XS) -> Storage Pruning</span>
+            <button type="button" class="ghost-btn" id="btn-jump-arch">3-Layer Simulator</button>
+          </div>
+        </div>
+
+        <!-- Cardless Editorial KPI Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-col">
+            <span class="kpi-label" id="kpi-1-label">Total Credit Exposure</span>
+            <div class="kpi-value" id="kpi-1-value">--</div>
+            <span class="kpi-sub" id="kpi-1-sub">--</span>
+          </div>
+          <div class="kpi-col">
+            <span class="kpi-label" id="kpi-2-label">Portfolio Default Rate</span>
+            <div class="kpi-value" id="kpi-2-value">--</div>
+            <span class="kpi-sub" id="kpi-2-sub">--</span>
+          </div>
+          <div class="kpi-col">
+            <span class="kpi-label" id="kpi-3-label">Provisioned ECL Reserve</span>
+            <div class="kpi-value" id="kpi-3-value">--</div>
+            <span class="kpi-sub" id="kpi-3-sub">--</span>
+          </div>
+          <div class="kpi-col">
+            <span class="kpi-label" id="kpi-4-label">Horizon Policy Scope</span>
+            <div class="kpi-value" id="kpi-4-value">--</div>
+            <span class="kpi-sub" id="kpi-4-sub">--</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Editorial Split -->
+        <div class="editorial-grid">
+          <!-- Left: Cortex Agent Console -->
+          <div class="pane-column pane-primary">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Cortex Agent Orchestrator</h2>
+                <p class="section-desc">Verified Queries + Live Generative Text-to-SQL (Self-Healing) + Hybrid Cortex Search under Horizon RBAC.</p>
+              </div>
+              <div class="agent-controls-inline">
+                <select id="select-model" class="subtle-select" aria-label="Live BFF LLM Model">
+                  <option value="gemini-3.5-flash-lite">Live Gemini 3.5 Flash-Lite (Sub-Second / FinOps)</option>
+                  <option value="gemini-3.8-flash">Live Gemini 3.8 Flash (Frontier Agentic)</option>
+                </select>
+                <div class="segmented" role="group" aria-label="Executive Audience Lens">
+                  <button type="button" class="seg-btn active" data-audience="cfo">CFO Lens</button>
+                  <button type="button" class="seg-btn" data-audience="cto">CTO Lens</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="prompt-chips" id="prompt-chips"></div>
+
+            <form class="prompt-form" id="agent-form">
+              <input
+                type="text"
+                id="agent-input"
+                class="prompt-input"
+                maxlength="600"
+                autocomplete="off"
+                placeholder="Ask ANY free-form question (triggers Live Generative Text-to-SQL + Self-Healing + RAG)..."
+              />
+              <label class="checkbox-inline" title="Bypass Verified Query lookup and force live LLM SQL generation">
+                <input type="checkbox" id="chk-force-live-sql" />
+                <span>Force Live SQL</span>
+              </label>
+              <button type="submit" class="primary-btn" id="btn-run-agent">Run Cortex Agent</button>
+            </form>
+
+            <!-- Mini Live 3-Layer Execution Telemetry Bar -->
+            <div class="mini-arch-bar" id="mini-arch-bar">
+              <div class="mini-layer" id="mini-l3">
+                <span class="mini-layer-tag">Layer 3</span>
+                <span class="mini-layer-name">Cloud Services &amp; Horizon</span>
+                <strong class="mini-layer-state" id="mini-l3-state">Ready</strong>
+              </div>
+              <div class="mini-arrow" aria-hidden="true">-&gt;</div>
+              <div class="mini-layer" id="mini-l2">
+                <span class="mini-layer-tag">Layer 2</span>
+                <span class="mini-layer-name">Virtual WH Compute</span>
+                <strong class="mini-layer-state" id="mini-l2-state">Standby</strong>
+              </div>
+              <div class="mini-arrow" aria-hidden="true">-&gt;</div>
+              <div class="mini-layer" id="mini-l1">
+                <span class="mini-layer-tag">Layer 1</span>
+                <span class="mini-layer-name">Storage &amp; Iceberg</span>
+                <strong class="mini-layer-state" id="mini-l1-state">128 Micro-Parts</strong>
+              </div>
+            </div>
+
+            <!-- Agent Output -->
+            <div class="agent-output" id="agent-output">
+              <div class="agent-answer-header">
+                <div class="badge-group">
+                  <span class="tag-pill" id="answer-mode-badge">Ready</span>
+                  <span class="tag-pill tag-pill-cyan" id="answer-sql-mode">VERIFIED_QUERY</span>
+                </div>
+                <span class="answer-metrics" id="answer-guardrail-meta">Awaiting executive prompt...</span>
+              </div>
+              <div class="agent-answer-body" id="agent-answer-body"></div>
+
+              <div class="sub-block" id="trace-container" hidden>
+                <div class="sub-block-header">
+                  <h3 class="sub-title">Agent Execution Trace</h3>
+                  <span class="mono-muted" id="trace-vq-label"></span>
+                </div>
+                <div class="trace-list" id="trace-list"></div>
+              </div>
+
+              <div class="sub-block" id="agent-sql-container" hidden>
+                <div class="sub-block-header">
+                  <h3 class="sub-title">Cortex Analyst Executed SQL &amp; Live Output</h3>
+                  <button type="button" class="ghost-btn" id="btn-open-in-sql">Open in SQL Lab</button>
+                </div>
+                <pre class="code-well" id="agent-sql-code"></pre>
+                <div class="table-scroll" id="agent-sql-table"></div>
+              </div>
+
+              <div class="sub-block" id="citations-container" hidden>
+                <div class="sub-block-header">
+                  <h3 class="sub-title">Cortex Search Grounded Citations</h3>
+                </div>
+                <div class="citation-list" id="citation-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Data-Viz Suite + Live Horizon Diff -->
+          <div class="pane-column pane-secondary">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" id="chart-title">Q3/2026 Default Rate by Region</h2>
+                <p class="section-desc" id="chart-desc">Hover bars for exposure &amp; ECL details. BACEN Res. 4.966 threshold at 4.00%.</p>
+              </div>
+            </div>
+            <div class="chart-stage" id="regional-chart"></div>
+
+            <div class="hairline-divider"></div>
+
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" id="trend-title">Quarterly Portfolio Trend (2025-Q4 to 2026-Q4)</h2>
+                <p class="section-desc" id="trend-desc">Live OLAP time-series recalculated under active Horizon Row-Access Policy.</p>
+              </div>
+            </div>
+            <div class="svg-chart-host" id="quarterly-trend-chart"></div>
+
+            <div class="hairline-divider"></div>
+
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Live Horizon Governance Proof</h2>
+                <p class="section-desc">Real SQL view isolation enforced before data reaches UI or LLM.</p>
+              </div>
+              <button type="button" class="ghost-btn" id="btn-toggle-diff">Compare 3 Roles</button>
+            </div>
+            <div class="table-scroll" id="horizon-preview-table"></div>
+            <div class="diff-panel" id="governance-diff-panel" hidden>
+              <h3 class="sub-title">Side-by-Side Horizon Diff (Same Entity: CUST-0001)</h3>
+              <div class="table-scroll" id="governance-diff-table"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: LIVE 3-LAYER ARCHITECTURE, SCALE-UP/OUT FINOPS, ZERO-COPY CLONE & TIME TRAVEL -->
+      <section class="view-pane" id="view-architecture">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">SNOWFLAKE 3-LAYER ARCHITECTURE WHITEBOARD &amp; CONSUMPTION FINOPS</p>
+            <h1 class="section-title-lg">Decoupled Compute, Zero-Copy Cloning &amp; TCO Simulator</h1>
+            <p class="section-desc">Interactive SE whiteboard demonstrating how Cloud Services, Multi-Cluster Virtual Warehouses, Micro-Partitions, Zero-Copy Cloning, and Time Travel eliminate legacy DW waste.</p>
+          </div>
+          <div class="action-row-tight">
+            <button type="button" class="primary-btn" id="btn-sim-cold">Simulate Cold Query (Compute)</button>
+            <button type="button" class="secondary-btn" id="btn-sim-cache">Simulate Repeat Query (0-Credit Cache)</button>
+          </div>
+        </div>
+
+        <!-- Animated Interactive 3-Layer Snowflake Diagram -->
+        <div class="arch-diagram-shell" id="arch-diagram-shell">
+          <div class="arch-layer-row" id="arch-node-l3">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-num">LAYER 3</span>
+              <strong class="arch-layer-title">Cloud Services &amp; Horizon</strong>
+              <span class="arch-layer-sub">Managed Brain (Always On)</span>
+            </div>
+            <div class="arch-boxes">
+              <div class="arch-chip" id="chip-horizon">Horizon RBAC / DDM / RAP</div>
+              <div class="arch-chip" id="chip-optimizer">Metadata &amp; Pruning Optimizer</div>
+              <div class="arch-chip" id="chip-cache">24h Result Cache (0 Credits)</div>
+              <div class="arch-chip" id="chip-cortex">Cortex Agents &amp; Search</div>
+            </div>
+            <div class="arch-telemetry" id="arch-l3-stat">Idle</div>
+          </div>
+
+          <div class="arch-connector" id="arch-conn-32">
+            <span class="arch-conn-line"></span>
+            <span class="arch-conn-label" id="arch-conn-32-label">SQL Execution Plan &amp; Governance Token</span>
+          </div>
+
+          <div class="arch-layer-row" id="arch-node-l2">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-num">LAYER 2</span>
+              <strong class="arch-layer-title">Elastic Virtual Warehouses</strong>
+              <span class="arch-layer-sub">Isolated Compute (Auto-Suspend 60s)</span>
+            </div>
+            <div class="arch-boxes" id="arch-wh-clusters">
+              <div class="arch-chip" id="chip-wh-etl">ETL / Openflow WH (XS)</div>
+              <div class="arch-chip" id="chip-wh-bi">Executive BI / CoWork WH (<span id="arch-wh-size-lbl">XS</span>)</div>
+              <div class="arch-chip" id="chip-wh-ai">Cortex AI / Snowpark WH (M)</div>
+            </div>
+            <div class="arch-telemetry" id="arch-l2-stat">Standby (0 cr/h)</div>
+          </div>
+
+          <div class="arch-connector" id="arch-conn-21">
+            <span class="arch-conn-line"></span>
+            <span class="arch-conn-label" id="arch-conn-21-label">Zero-Copy Columnar Micro-Partition Read</span>
+          </div>
+
+          <div class="arch-layer-row" id="arch-node-l1">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-num">LAYER 1</span>
+              <strong class="arch-layer-title">Unified Storage &amp; Iceberg</strong>
+              <span class="arch-layer-sub">AWS / Azure / GCP Object Store</span>
+            </div>
+            <div class="arch-boxes">
+              <div class="arch-chip" id="chip-mp">128 Columnar Micro-Partitions</div>
+              <div class="arch-chip" id="chip-variant">VARIANT Semi-Structured JSON</div>
+              <div class="arch-chip" id="chip-iceberg">Apache Iceberg v3 (Zero-Copy)</div>
+              <div class="arch-chip" id="chip-stage">Policy PDF Stage (Cortex Search)</div>
+            </div>
+            <div class="arch-telemetry" id="arch-l1-stat">Zero Duplication</div>
+          </div>
+        </div>
+
+        <div class="hairline-divider"></div>
+
+        <!-- 2-Column Interactive Simulators: FinOps Scale-Up/Out vs Zero-Copy Clone & Time Travel -->
+        <div class="editorial-grid">
+          <div class="pane-column pane-primary">
+            <h2 class="section-title">Scale-Up vs Scale-Out &amp; Executive TCO Calculator</h2>
+            <p class="section-desc">Compare Legacy 24/7 Fixed Data Warehouse (R$ 148k/mo) against Snowflake Elastic Consumption + Auto-Suspend + Result Cache.</p>
+
+            <div class="slider-grid">
+              <label class="slider-item">
+                <div class="slider-head"><span>Concurrent Executives / Analysts</span><strong class="mono-num" id="val-users">60</strong></div>
+                <input type="range" id="rng-users" min="10" max="200" step="10" value="60" />
+              </label>
+              <label class="slider-item">
+                <div class="slider-head"><span>Multi-Cluster Scale-Out (Clusters)</span><strong class="mono-num" id="val-clusters">2</strong></div>
+                <input type="range" id="rng-clusters" min="1" max="4" step="1" value="2" />
+              </label>
+              <label class="slider-item">
+                <div class="slider-head"><span>Active Compute Hours / Day</span><strong class="mono-num" id="val-hours">6h</strong></div>
+                <input type="range" id="rng-hours" min="2" max="16" step="1" value="6" />
+              </label>
+              <label class="slider-item">
+                <div class="slider-head"><span>24h Result Cache Hit Rate</span><strong class="mono-num" id="val-cache-sim">45%</strong></div>
+                <input type="range" id="rng-cache-sim" min="0" max="80" step="5" value="45" />
+              </label>
+            </div>
+
+            <div class="finops-output-strip">
+              <div class="finops-col">
+                <span class="profile-label">Queue Contention</span>
+                <strong class="finops-val" id="sim-queue">0.0s (Zero Queue)</strong>
+              </div>
+              <div class="finops-col">
+                <span class="profile-label">Snowflake Est. / Month</span>
+                <strong class="finops-val mono-num" id="sim-snow-brl">R$ 34.2k</strong>
+              </div>
+              <div class="finops-col">
+                <span class="profile-label">Legacy 24/7 DW / Month</span>
+                <strong class="finops-val mono-num">R$ 148.0k</strong>
+              </div>
+              <div class="finops-col">
+                <span class="profile-label">Projected Annual Savings</span>
+                <strong class="finops-val kpi-ok mono-num" id="sim-savings-yr">R$ 1.37M/yr (77%)</strong>
+              </div>
+            </div>
+
+            <div class="hairline-divider"></div>
+
+            <h2 class="section-title">Q3/2026 Sector Exposure vs Default Matrix</h2>
+            <p class="section-desc">Pinpoints highest concentration risk sectors directly from live DuckDB data.</p>
+            <div class="table-scroll" id="sector-matrix-table"></div>
+          </div>
+
+          <div class="pane-column pane-secondary">
+            <h2 class="section-title">Zero-Copy Clone Stress-Test (0 MB Storage Copy)</h2>
+            <p class="section-desc">Instantly clones <code>FSI_LOANS</code> into a sandbox table, applies a macro Selic/rate shock, and measures BACEN Stage 2 provision delta without touching production.</p>
+
+            <div class="slider-item">
+              <div class="slider-head"><span>Macro Interest Rate Shock (bps)</span><strong class="mono-num" id="val-shock">+200 bps</strong></div>
+              <input type="range" id="rng-shock" min="50" max="450" step="50" value="200" />
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="primary-btn" id="btn-run-clone">Create Zero-Copy Clone &amp; Stress Test</button>
+            </div>
+
+            <div class="clone-result-box" id="clone-result-box">
+              <p class="section-desc">Click above to execute real DuckDB clone &amp; compare PROD vs SANDBOX CLONE live.</p>
+            </div>
+
+            <div class="hairline-divider"></div>
+
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Time Travel Snapshots</h2>
+                <p class="section-desc">Audit historical warehouse states and restore to baseline <code>SNAP-001</code> in 1 click.</p>
+              </div>
+              <button type="button" class="secondary-btn" id="btn-time-travel">Restore SNAP-001</button>
+            </div>
+            <div class="table-scroll" id="snapshots-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SNOWSIGHT LIVE SQL LAB -->
+      <section class="view-pane" id="view-sql">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">REAL COLUMNAR OLAP EXECUTION - DUCKDB SANDBOX</p>
+            <h1 class="section-title-lg">Snowsight Live SQL Worksheet &amp; Query Profile</h1>
+            <p class="section-desc">Execute real ANSI SQL with CTEs, Window Functions, Iceberg joins, and JSON extraction. Run twice to see 0-credit 24h Result Cache hits.</p>
+          </div>
+        </div>
+
+        <div class="preset-bar" id="sql-preset-bar"></div>
+
+        <div class="sql-workspace">
+          <div class="sql-editor-bar">
+            <span class="mono-muted" id="sql-active-context">Active Schema: role_accountadmin_cro | Read-Only Sandbox</span>
+            <div class="sql-actions">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="chk-bypass-cache" />
+                <span>Bypass Result Cache</span>
+              </label>
+              <button type="button" class="primary-btn" id="btn-run-sql">Run Query</button>
+            </div>
+          </div>
+          <textarea id="sql-editor" class="sql-textarea" spellcheck="false" rows="9" aria-label="SQL Query Editor"></textarea>
+
+          <div class="profile-strip">
+            <div class="profile-metric">
+              <span class="profile-label">Cache Status</span>
+              <strong class="profile-val" id="prof-cache">--</strong>
+            </div>
+            <div class="profile-metric">
+              <span class="profile-label">Execution Time</span>
+              <strong class="profile-val mono-num" id="prof-time">--</strong>
+            </div>
+            <div class="profile-metric">
+              <span class="profile-label">Micro-Partition Pruning</span>
+              <strong class="profile-val mono-num" id="prof-pruning">--</strong>
+            </div>
+            <div class="profile-metric">
+              <span class="profile-label">Credits / Cost</span>
+              <strong class="profile-val mono-num" id="prof-credits">--</strong>
+            </div>
+            <div class="profile-metric">
+              <span class="profile-label">Disk Spilling</span>
+              <strong class="profile-val" id="prof-spill">--</strong>
+            </div>
+          </div>
+
+          <div class="table-scroll table-scroll-tall" id="sql-result-table"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: OPENFLOW REST API, LIVE CORTEX SEARCH UPLOAD & APACHE ICEBERG -->
+      <section class="view-pane" id="view-ingestion">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">LIVE REST API + CORTEX PARSE DOCUMENT UPLOAD + ZERO-COPY ICEBERG</p>
+            <h1 class="section-title-lg">Openflow Streaming, Live Policy RAG Upload &amp; Apache Iceberg</h1>
+            <p class="section-desc">Ingest real market FX rates via HTTPS REST API, upload new compliance documents live into Cortex Search, and inspect governed Apache Iceberg v3 external bureau tables.</p>
+          </div>
+        </div>
+
+        <div class="editorial-grid">
+          <div class="pane-column pane-primary">
+            <div class="action-block">
+              <h2 class="section-title">1. Live External REST API Feed (ECB / Frankfurter FX)</h2>
+              <p class="section-desc">Executes a real HTTPS call to api.frankfurter.dev, lands JSON in VARIANT storage, invalidates the 24h Result Cache, records a Time Travel snapshot, and recalculates USD exposure.</p>
+              <div class="action-row">
+                <button type="button" class="primary-btn" id="btn-fetch-fx">Ingest Live USD/BRL FX Now</button>
+                <span class="mono-muted" id="fx-last-status">Current Rate: 5.8200 BRL/USD</span>
+              </div>
+            </div>
+
+            <div class="hairline-divider"></div>
+
+            <div class="action-block">
+              <h2 class="section-title">2. Live Cortex Search Document Upload (Instant Hybrid RAG)</h2>
+              <p class="section-desc">Upload any .txt/.md policy rule or load a 2027 BACEN Circular draft - instantly chunked &amp; indexed so Cortex Agent cites it on the very next question.</p>
+              <form class="rag-upload-form" id="rag-upload-form">
+                <div class="rag-top-row">
+                  <input type="text" id="rag-doc-title" class="prompt-input" placeholder="Policy Title (e.g. BACEN Circular 2027 - Pix Credit Limit)" maxlength="90" />
+                  <input type="file" id="rag-file-input" accept=".txt,.md,text/plain" class="file-input-compact" />
+                </div>
+                <textarea id="rag-doc-content" class="sql-textarea" rows="4" placeholder="Paste policy text here (or select a .txt/.md file, or click 'Load Sample Policy')..."></textarea>
+                <div class="action-row">
+                  <button type="submit" class="primary-btn" id="btn-upload-rag">Index into Cortex Search</button>
+                  <button type="button" class="secondary-btn" id="btn-load-sample-policy">Load Sample 2027 Policy</button>
+                  <span class="mono-muted" id="rag-count-label">6 chunks indexed</span>
+                </div>
+              </form>
+            </div>
+
+            <div class="hairline-divider"></div>
+
+            <div class="action-block">
+              <h2 class="section-title">3. Custom Snowpipe Streaming JSON Webhook</h2>
+              <form class="webhook-form" id="webhook-form">
+                <label class="field-group">
+                  <span>Region</span>
+                  <select id="wh-region">
+                    <option value="Nordeste">Nordeste</option>
+                    <option value="Sudeste - SP">Sudeste - SP</option>
+                    <option value="Sul">Sul</option>
+                    <option value="Centro-Oeste">Centro-Oeste</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span>Sector</span>
+                  <select id="wh-sector">
+                    <option value="Logistics & Ports">Logistics &amp; Ports</option>
+                    <option value="Commercial Retail">Commercial Retail</option>
+                    <option value="Agribusiness">Agribusiness</option>
+                    <option value="Renewable Energy">Renewable Energy</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span>Severity</span>
+                  <select id="wh-severity">
+                    <option value="HIGH">HIGH</option>
+                    <option value="CRITICAL">CRITICAL</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span>Spread Delta (bps)</span>
+                  <input type="number" id="wh-bps" value="75" min="-500" max="1500" />
+                </label>
+                <button type="submit" class="secondary-btn" id="btn-send-webhook">Stream JSON Event</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="pane-column pane-secondary">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Live VARIANT Event Stream</h2>
+                <p class="section-desc">Raw JSON events landed in raw_openflow_events.</p>
+              </div>
+            </div>
+            <div class="event-feed" id="event-feed"></div>
+
+            <div class="hairline-divider"></div>
+
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Indexed Cortex Search Corpus</h2>
+                <p class="section-desc">Active documents searchable by Cortex Agent.</p>
+              </div>
+            </div>
+            <div class="table-scroll" id="rag-docs-table"></div>
+          </div>
+        </div>
+
+        <div class="hairline-divider"></div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Apache Iceberg v3 Zero-Copy Catalog Preview</h2>
+            <p class="section-desc">Governed external bureau scores joined live against internal FSI customer records with active Horizon masking.</p>
+          </div>
+        </div>
+        <div class="table-scroll" id="iceberg-table"></div>
+      </section>
+
+      <!-- VIEW 5: PRODUCTION SNOWFLAKE DEPLOY PACK -->
+      <section class="view-pane" id="view-deploy">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">SNOWSIGHT PRODUCTION ARTIFACTS</p>
+            <h1 class="section-title-lg">Native Snowflake SQL, Semantic YAML &amp; Streamlit Pack</h1>
+            <p class="section-desc">Copy-paste ready scripts deploying this exact architecture inside any Snowflake Free Trial or Enterprise Snowsight workspace.</p>
+          </div>
+        </div>
+
+        <div class="deploy-tabs" id="deploy-tabs"></div>
+        <div class="deploy-viewer">
+          <div class="deploy-header">
+            <div>
+              <h2 class="section-title" id="deploy-file-title">--</h2>
+              <p class="section-desc" id="deploy-file-desc">--</p>
+            </div>
+            <button type="button" class="primary-btn" id="btn-copy-deploy">Copy Code</button>
+          </div>
+          <pre class="code-well code-well-tall" id="deploy-code-well"></pre>
+        </div>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <!-- Interactive Floating Tooltip for Charts -->
+  <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+
+  <!-- Non-blocking Sonner Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

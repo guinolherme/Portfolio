@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solis Ops - Omnichannel Inventory & Margin Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ops-shell">
+    <!-- Ultra-Clean Ramp/Stripe Product Navigation Bar -->
+    <header class="ops-header" role="banner">
+      <div class="ops-header-left">
+        <div class="ops-brand">
+          <span class="ops-logo" id="brand-icon" aria-hidden="true"></span>
+          <span class="ops-wordmark">Solis Ops</span>
+          <span class="ops-env-sep">/</span>
+          <span class="ops-env-name">Omnichannel Retail</span>
+        </div>
+
+        <nav class="ops-nav" role="tablist" aria-label="Primary navigation">
+          <button class="mode-tab active" data-view="radar" role="tab" aria-selected="true" type="button">Inventory</button>
+          <button class="mode-tab" data-view="aisql" role="tab" aria-selected="false" type="button">VoC Signals</button>
+          <button class="mode-tab" data-view="forecast" role="tab" aria-selected="false" type="button">Demand ML</button>
+          <button class="mode-tab" data-view="analyst" role="tab" aria-selected="false" type="button">SQL &amp; AI</button>
+          <button class="mode-tab" data-view="deploy" role="tab" aria-selected="false" type="button">Deploy</button>
+        </nav>
+      </div>
+
+      <div class="ops-header-right">
+        <select id="region-select" class="ops-select" aria-label="Filter region">
+          <option value="All Regions">All Regions</option>
+        </select>
+        <select id="warehouse-select" class="ops-select ops-select-sm" aria-label="Virtual warehouse">
+          <option value="Small">WH: Small</option>
+        </select>
+        <select id="model-select" class="ops-select" aria-label="Cortex model">
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+        </select>
+        <button id="open-sim-drawer" class="ops-btn ops-btn-primary" type="button">
+          <span class="btn-icon" data-icon="zap"></span>
+          <span>Simulate Event</span>
+        </button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        </div>
+        <button id="theme-toggle" class="ops-icon-btn" type="button" title="Toggle Light / Dark">
+          <span class="btn-icon" id="theme-icon"></span>
+        </button>
+        <button id="reset-btn" class="ops-icon-btn" type="button" title="Reset Data Baseline">
+          <span class="btn-icon" id="reset-icon"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="ops-main">
+      <!-- VIEW 1: HIGH-DENSITY RAMP/STRIPE OPERATIONAL INVENTORY LEDGER -->
+      <section id="view-radar" class="view-pane active" aria-label="Inventory Operations">
+        <!-- Compact Single-Row Summary Metrics (Zero fluffy cards!) -->
+        <div class="summary-bar" id="kpi-strip"></div>
+
+        <!-- Operational Table Toolbar -->
+        <div class="table-toolbar">
+          <div class="filter-pills" id="status-filter-pills">
+            <button type="button" class="filter-pill active" data-filter="ALL">All SKUs <span class="pill-cnt" id="cnt-all">12</span></button>
+            <button type="button" class="filter-pill" data-filter="CRITICAL">Critical <span class="pill-cnt cnt-alert" id="cnt-crit">2</span></button>
+            <button type="button" class="filter-pill" data-filter="WARNING">Warning <span class="pill-cnt cnt-warn" id="cnt-warn">1</span></button>
+            <button type="button" class="filter-pill" data-filter="HEALTHY">Healthy <span class="pill-cnt" id="cnt-ok">9</span></button>
+          </div>
+
+          <div class="toolbar-right">
+            <input id="sku-search-input" class="search-input" type="search" placeholder="Filter SKU, category, or VoC signal..." autocomplete="off" />
+            <button type="button" class="pipeline-status-pill" id="pipeline-pill-btn" title="Open Snowpipe Streaming & Dynamic Tables lineage">
+              <span class="live-dot"></span>
+              <span id="telemetry-text">Dynamic Tables · 5,400 rows · 60s lag</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full-Width Operational SKU Table with Real Inline 14d Sparklines -->
+        <div class="sheet-panel">
+          <table class="ops-table" id="sku-radar-table">
+            <thead>
+              <tr>
+                <th>Product / SKU</th>
+                <th>14d Demand Trend</th>
+                <th class="num">Velocity</th>
+                <th class="num">On Hand</th>
+                <th>Supply Cover</th>
+                <th class="num">14d Margin Risk</th>
+                <th>Cortex AISQL Signal</th>
+                <th>Status</th>
+                <th class="num">Action</th>
+              </tr>
+            </thead>
+            <tbody id="sku-radar-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Hover-Crosshair GMV & Gross Margin Trajectory -->
+        <div class="chart-panel">
+          <div class="chart-panel-head">
+            <div class="chart-title-group">
+              <h2 class="panel-heading">14-Day Omnichannel Revenue &amp; Gross Margin</h2>
+              <span class="mono-subtle" id="chart-hover-readout">Hover chart to inspect daily Silver Dynamic Table totals</span>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="swatch swatch-ink"></span>Net GMV</span>
+              <span class="legend-item"><span class="swatch swatch-ok"></span>Gross Margin</span>
+            </div>
+          </div>
+          <div class="crosshair-chart-stage" id="trend-chart-container"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: VOICE OF CUSTOMER (CORTEX AISQL) -->
+      <section id="view-aisql" class="view-pane" aria-label="Cortex AISQL VoC Signals">
+        <div class="ops-split">
+          <div class="sheet-panel pad-20">
+            <div class="panel-head-row">
+              <h1 class="panel-heading-lg">Cortex AISQL Classification Engine</h1>
+              <span class="mono-tag">SNOWFLAKE.CORTEX.*</span>
+            </div>
+            <div class="preset-row" id="aisql-presets"></div>
+
+            <form id="aisql-form" class="ops-form">
+              <div class="grid-3">
+                <label class="f-group">
+                  <span class="f-label">SKU</span>
+                  <select id="aisql-sku" class="f-input"></select>
+                </label>
+                <label class="f-group">
+                  <span class="f-label">Region</span>
+                  <select id="aisql-region" class="f-input">
+                    <option value="Sudeste - SP">Sudeste - SP</option>
+                    <option value="Nordeste">Nordeste</option>
+                    <option value="Sul">Sul</option>
+                    <option value="Sudeste - RJ/MG">Sudeste - RJ/MG</option>
+                    <option value="Centro-Oeste">Centro-Oeste</option>
+                  </select>
+                </label>
+                <label class="f-group">
+                  <span class="f-label">Channel</span>
+                  <select id="aisql-channel" class="f-input">
+                    <option value="SAC Ticket">SAC Ticket</option>
+                    <option value="App Review">App Review</option>
+                    <option value="Marketplace">Marketplace</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="f-group">
+                <span class="f-label">Incoming Review / SAC Ticket</span>
+                <textarea id="aisql-text" class="f-textarea" rows="3" placeholder="Paste any Portuguese or English review or SAC complaint..."></textarea>
+              </label>
+
+              <div class="form-footer">
+                <label class="check-row">
+                  <input type="checkbox" id="aisql-persist" checked />
+                  <span>Write enriched record to DuckDB &amp; refresh Gold table</span>
+                </label>
+                <button type="submit" id="aisql-submit" class="ops-btn ops-btn-primary">
+                  <span class="btn-icon" data-icon="sparkles"></span>
+                  <span>Classify with AISQL</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="aisql-output-panel" class="output-well hidden"></div>
+          </div>
+
+          <div class="sheet-panel pad-20">
+            <div class="panel-head-row">
+              <h2 class="panel-heading">Issue Distribution</h2>
+              <span class="mono-subtle" id="voc-count-label">24 records</span>
+            </div>
+            <div id="voc-bars" class="bar-stack"></div>
+            <div class="rule"></div>
+            <div id="voc-feed" class="voc-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: DEMAND ML WORKBENCH -->
+      <section id="view-forecast" class="view-pane" aria-label="Snowpark Demand ML">
+        <div class="ops-split">
+          <div class="sheet-panel pad-20">
+            <div class="panel-head-row">
+              <div>
+                <h1 class="panel-heading-lg" id="ml-chart-title">SKU-101 - Demand Forecast</h1>
+                <span class="mono-subtle" id="ml-algo-label">Holt-Winters EWMA</span>
+              </div>
+              <span class="mono-tag" id="ml-mape-badge">MAPE --%</span>
+            </div>
+
+            <div class="mini-stat-row" id="ml-kpi-grid"></div>
+            <div class="crosshair-chart-stage tall" id="ml-chart-container"></div>
+
+            <div class="rule"></div>
+            <div class="table-scroll-sm">
+              <table class="ops-table">
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>Date</th>
+                    <th class="num">Forecast</th>
+                    <th class="num">90% Interval</th>
+                    <th class="num">No Action</th>
+                    <th class="num">With Transfer</th>
+                    <th class="num">Unmet</th>
+                  </tr>
+                </thead>
+                <tbody id="ml-schedule-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sheet-panel pad-20">
+            <div class="panel-head-row">
+              <h2 class="panel-heading">Elasticity &amp; Transfer Solver</h2>
+            </div>
+            <form id="ml-form" class="ops-form">
+              <label class="f-group">
+                <span class="f-label">SKU</span>
+                <select id="ml-sku" class="f-input"></select>
+              </label>
+
+              <label class="f-group">
+                <div class="slider-meta">
+                  <span class="f-label">Promo Lift</span>
+                  <span class="mono-accent" id="ml-promo-val">+15%</span>
+                </div>
+                <input id="ml-promo" type="range" min="-15" max="60" step="5" value="15" class="ops-range" />
+              </label>
+
+              <label class="f-group">
+                <div class="slider-meta">
+                  <span class="f-label">Safety Buffer</span>
+                  <span class="mono-accent" id="ml-safety-val">4 days</span>
+                </div>
+                <input id="ml-safety" type="range" min="1" max="12" step="1" value="4" class="ops-range" />
+              </label>
+
+              <label class="f-group">
+                <div class="slider-meta">
+                  <span class="f-label">Supplier Lead Time</span>
+                  <span class="mono-accent" id="ml-lead-val">6 days</span>
+                </div>
+                <input id="ml-lead" type="range" min="2" max="12" step="1" value="6" class="ops-range" />
+              </label>
+
+              <button type="submit" id="ml-run-btn" class="ops-btn ops-btn-secondary full-width">Recompute Forecast</button>
+            </form>
+
+            <div class="rule"></div>
+            <div id="ml-economics-panel" class="econ-list"></div>
+
+            <button type="button" id="replenish-exec-btn" class="ops-btn ops-btn-ok full-width mt-12">
+              <span class="btn-icon" data-icon="truck"></span>
+              <span id="replenish-btn-label">Dispatch Express Transfer</span>
+            </button>
+            <div id="replenish-feedback" class="success-banner hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SQL & CORTEX ANALYST -->
+      <section id="view-analyst" class="view-pane" aria-label="SQL and Cortex Analyst">
+        <div class="ops-split">
+          <div class="sheet-panel pad-20">
+            <div class="panel-head-row">
+              <h1 class="panel-heading-lg">Cortex Retail Analyst</h1>
+              <span class="mono-tag">Live Text-to-SQL</span>
+            </div>
+            <div class="preset-row" id="analyst-prompts"></div>
+            <form id="analyst-form" class="inline-bar">
+              <input id="analyst-input" type="text" class="f-input grow" placeholder="Ask any merchandising, stockout, or VoC question..." />
+              <button type="submit" id="analyst-submit" class="ops-btn ops-btn-primary">Ask</button>
+            </form>
+            <div id="analyst-response" class="output-well hidden"></div>
+          </div>
+
+          <div class="sheet-panel pad-20">
+            <div class="panel-head-row">
+              <h2 class="panel-heading">Read-Only SQL Worksheet</h2>
+              <span class="mono-subtle" id="sql-telemetry">24h Cache active</span>
+            </div>
+            <div class="preset-row" id="sql-preset-chips"></div>
+            <form id="sql-form" class="ops-form">
+              <textarea id="sql-editor" class="code-box" rows="7" spellcheck="false"></textarea>
+              <div class="form-footer">
+                <span class="mono-subtle">DuckDB 1.5.2 sandbox</span>
+                <button type="submit" id="sql-run-btn" class="ops-btn ops-btn-primary">Run SQL</button>
+              </div>
+            </form>
+            <div id="sql-results-wrap" class="mt-12"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: DEPLOY PACK -->
+      <section id="view-deploy" class="view-pane" aria-label="Snowsight Deploy Pack">
+        <div class="sheet-panel pad-20">
+          <div class="panel-head-row">
+            <div>
+              <h1 class="panel-heading-lg">Snowsight &amp; Snowpark Production Artifacts</h1>
+              <span class="mono-subtle" id="deploy-meta">4 copy-pasteable Snowflake scripts</span>
+            </div>
+            <button id="copy-deploy-btn" class="ops-btn ops-btn-secondary" type="button">Copy Active File</button>
+          </div>
+          <div class="preset-row" id="deploy-tabs"></div>
+          <pre class="deploy-pre"><code id="deploy-code-view"></code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER 1: LIVE SKU ML INSPECTOR (Opens on any table row click!) -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+  <aside id="sku-drawer" class="slide-drawer hidden" aria-label="SKU Quick Inspector">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-subtle" id="drawer-sku-id">SKU-101</span>
+        <h2 class="drawer-title" id="drawer-sku-name">Loading SKU...</h2>
+      </div>
+      <button type="button" class="ops-icon-btn" id="close-sku-drawer" aria-label="Close inspector">
+        <span class="btn-icon" data-icon="x"></span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-sku-body"></div>
+  </aside>
+
+  <!-- SLIDE-OVER DRAWER 2: SE LIVE STREAMING & DYNAMIC TABLES SIMULATOR (Zero Demo-itis on main screen!) -->
+  <aside id="sim-drawer" class="slide-drawer hidden" aria-label="Snowpipe Streaming Event Simulator">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-subtle">SNOWPIPE STREAMING · TARGET_LAG = 60s</span>
+        <h2 class="drawer-title">Live Event &amp; Dynamic Tables</h2>
+      </div>
+      <button type="button" class="ops-icon-btn" id="close-sim-drawer" aria-label="Close simulator">
+        <span class="btn-icon" data-icon="x"></span>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="pipeline-svg-box" id="pipeline-diagram"></div>
+
+      <form id="stream-form" class="ops-form">
+        <div class="grid-2">
+          <label class="f-group">
+            <span class="f-label">Target SKU</span>
+            <select id="stream-sku" class="f-input"></select>
+          </label>
+          <label class="f-group">
+            <span class="f-label">Region</span>
+            <select id="stream-region" class="f-input">
+              <option value="Sudeste - SP">Sudeste - SP</option>
+              <option value="Nordeste">Nordeste</option>
+              <option value="Sul">Sul</option>
+              <option value="Sudeste - RJ/MG">Sudeste - RJ/MG</option>
+              <option value="Centro-Oeste">Centro-Oeste</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="f-group">
+            <span class="f-label">Channel</span>
+            <select id="stream-channel" class="f-input">
+              <option value="App / Web">App / Web</option>
+              <option value="Physical Store">Physical Store</option>
+            </select>
+          </label>
+          <label class="f-group">
+            <span class="f-label">Order Burst (Units)</span>
+            <input id="stream-units" class="f-input mono" type="number" min="5" max="300" value="48" />
+          </label>
+        </div>
+        <button type="submit" id="stream-submit" class="ops-btn ops-btn-primary full-width">
+          <span class="btn-icon" data-icon="zap"></span>
+          <span>Inject Live POS Burst</span>
+        </button>
+      </form>
+
+      <div id="stream-feedback" class="success-banner hidden"></div>
+
+      <div class="rule"></div>
+      <div class="panel-head-row">
+        <span class="f-label">Declarative Refresh Ledger</span>
+        <span class="mono-subtle">Auto-Incremental</span>
+      </div>
+      <div id="dt-runs-list" class="runs-list"></div>
+    </div>
+  </aside>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

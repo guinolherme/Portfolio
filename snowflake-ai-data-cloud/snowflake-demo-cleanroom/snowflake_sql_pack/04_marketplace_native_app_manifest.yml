@@ -1,0 +1,22 @@
+# Step 4: Snowflake Native App & Marketplace Listing Manifest
+manifest_version: 1
+version:
+  name: snowshield_cleanroom_v1
+  label: "SnowShield Retail-Media & Fraud Clean Room"
+  comment: "LGPD-compliant Zero-Copy Attribution & Cross-Entity Fraud Detection"
+
+artifacts:
+  setup_script: scripts/setup.sql
+  default_streamlit: streamlit/enclave_console.py
+
+privileges:
+  - CREATE DATABASE:
+      description: "Provision isolated consumer clean room views"
+  - EXECUTE TASK:
+      description: "Refresh scheduled cross-cloud overlap summaries"
+
+monetization:
+  pricing_plan: USAGE_AND_SUBSCRIPTION
+  base_monthly_usd: 4500
+  per_analysis_run_usd: 15
+  billing_event: CLEANROOM_TEMPLATE_EXECUTED

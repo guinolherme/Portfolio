@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnowShield - Zero-Trust Cross-Cloud Clean Room Topology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="topo-shell">
+    <!-- Minimal 48px Palantir/Cloudflare Monochrome Header -->
+    <header class="topo-header" role="banner">
+      <div class="topo-left">
+        <div class="topo-brand">
+          <span class="topo-logo" id="brand-icon" aria-hidden="true"></span>
+          <span class="topo-name">SnowShield</span>
+          <span class="topo-sep">/</span>
+          <span class="topo-route">AWS sa-east-1 &lt;-&gt; GCP southamerica-east1</span>
+        </div>
+
+        <nav class="topo-nav" role="tablist" aria-label="Clean Room views">
+          <button class="mode-tab active" data-view="enclave" role="tab" aria-selected="true" type="button">Topology &amp; Overlap</button>
+          <button class="mode-tab" data-view="firewall" role="tab" aria-selected="false" type="button">Firewall &amp; Audit</button>
+          <button class="mode-tab" data-view="roi" role="tab" aria-selected="false" type="button">Economics</button>
+          <button class="mode-tab" data-view="deploy" role="tab" aria-selected="false" type="button">Deploy</button>
+        </nav>
+      </div>
+
+      <div class="topo-right">
+        <div class="dp-chip" id="budget-pill" title="Cumulative Differential Privacy Epsilon Budget">
+          <svg class="mini-ring" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="ring-track" cx="12" cy="12" r="9" />
+            <circle class="ring-arc" id="budget-radial-arc" cx="12" cy="12" r="9" stroke-dasharray="56.55" stroke-dashoffset="0" />
+          </svg>
+          <span class="mono" id="budget-readout">10.0 / 10.0 eps</span>
+        </div>
+
+        <span class="verdict-meta mono" id="verdict-counters">OK 0 · BLK 0</span>
+
+        <button id="open-advisor-drawer" class="topo-btn topo-btn-accent" type="button">
+          <span class="btn-icon" data-icon="send"></span>
+          <span>Cortex Advisor</span>
+        </button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        </div>
+        <button id="theme-toggle" class="topo-icon-btn" type="button" title="Toggle Dark / Light">
+          <span class="btn-icon" id="theme-icon"></span>
+        </button>
+        <button id="reset-btn" class="topo-icon-btn" type="button" title="Reset Enclave Budget & Audit">
+          <span class="btn-icon" id="reset-icon"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="topo-main">
+      <!-- VIEW 1: FULL-BLEED INTERACTIVE 5-NODE BEZIER CLEAN ROOM TOPOLOGY + DOCKED MATRIX -->
+      <section id="view-enclave" class="view-pane active" aria-label="Clean Room Topology">
+        <!-- Hero Spatial Node Graph Stage -->
+        <div class="graph-stage-wrap">
+          <div class="graph-toolbar">
+            <div class="graph-title-line">
+              <span class="live-dot"></span>
+              <span class="graph-heading" id="tpl-title">Closed-Loop Retail Media Attribution &amp; ROAS</span>
+              <span class="mono-pill" id="tpl-status-badge">Laplace DP eps=1.00</span>
+            </div>
+            <div class="graph-metrics-inline" id="graph-metrics-inline"></div>
+          </div>
+          <div id="topology-canvas" class="topology-canvas"></div>
+        </div>
+
+        <!-- Docked High-Density Bottom Split (65% Output Matrix / 35% Privacy Gate Parameters) -->
+        <div class="dock-split">
+          <div class="dock-left">
+            <div class="dock-head">
+              <span class="dock-label">Privacy-Protected Cohort Output</span>
+              <span class="mono-muted" id="tpl-exec-meta">--</span>
+            </div>
+            <div id="enclave-table-wrap" class="table-wrap"></div>
+          </div>
+
+          <aside class="dock-right">
+            <div class="dock-head">
+              <span class="dock-label">Privacy Gate Controls</span>
+              <span class="mono-muted">LGPD Art. 7 &amp; 46</span>
+            </div>
+
+            <form id="template-form" class="ops-form">
+              <label class="f-group">
+                <span class="f-label">Analysis Template</span>
+                <select id="template-select" class="f-input"></select>
+              </label>
+
+              <div class="grid-2">
+                <label class="f-group">
+                  <div class="slider-meta">
+                    <span class="f-label">k-Anonymity</span>
+                    <span class="mono-amber" id="k-val-label">k = 50</span>
+                  </div>
+                  <input id="k-slider" type="range" min="20" max="150" step="5" value="50" class="topo-range" />
+                </label>
+
+                <label class="f-group">
+                  <div class="slider-meta">
+                    <span class="f-label">Laplace Epsilon</span>
+                    <span class="mono-amber" id="eps-val-label">eps = 1.00</span>
+                  </div>
+                  <input id="eps-slider" type="range" min="0.25" max="4.0" step="0.25" value="1.0" class="topo-range" />
+                </label>
+              </div>
+
+              <div class="form-footer">
+                <label class="check-row">
+                  <input type="checkbox" id="dp-toggle" checked />
+                  <span>Calibrated Laplace DP</span>
+                </label>
+                <button type="submit" id="run-template-btn" class="topo-btn topo-btn-primary">
+                  <span class="btn-icon" data-icon="shield"></span>
+                  <span>Run Template</span>
+                </button>
+              </div>
+            </form>
+
+            <details class="sql-disclosure">
+              <summary class="mono-muted">View Snowflake Clean Room SQL Call</summary>
+              <pre class="code-snippet" id="native-call-code"></pre>
+            </details>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PRIVACY FIREWALL & IMMUTABLE AUDIT -->
+      <section id="view-firewall" class="view-pane" aria-label="Privacy Firewall and Audit">
+        <div class="view-split">
+          <div class="flat-panel">
+            <div class="dock-head">
+              <span class="dock-label">Join, Projection &amp; Aggregation Policy Firewall</span>
+              <button type="button" id="run-suite-btn" class="topo-btn topo-btn-accent">Run 5-Vector LGPD Suite</button>
+            </div>
+
+            <div id="suite-scorecard" class="scorecard hidden"></div>
+            <div class="preset-row" id="firewall-presets"></div>
+
+            <form id="firewall-form" class="ops-form">
+              <textarea id="firewall-sql" class="code-box" rows="7" spellcheck="false"></textarea>
+              <div class="form-footer">
+                <span class="mono-muted">Enforces k-anonymity + zero raw ID projection</span>
+                <button type="submit" id="firewall-run-btn" class="topo-btn topo-btn-primary">Test Query</button>
+              </div>
+            </form>
+
+            <div id="firewall-verdict-box" class="verdict-box hidden"></div>
+            <div id="firewall-result-table" class="table-wrap mt-10"></div>
+          </div>
+
+          <div class="flat-panel">
+            <div class="dock-head">
+              <span class="dock-label">Immutable Enclave Audit Log</span>
+              <span class="mono-muted" id="audit-count-label">0 events</span>
+            </div>
+            <div id="audit-feed" class="audit-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MULTI-CLOUD & MARKETPLACE ECONOMICS -->
+      <section id="view-roi" class="view-pane" aria-label="Multi-Cloud and Marketplace Economics">
+        <div class="view-split">
+          <div class="flat-panel">
+            <div class="dock-head">
+              <span class="dock-label">Zero-Copy Multi-Cloud TCO &amp; Marketplace Native App ARR</span>
+              <span class="mono-pill">Cross-Cloud Auto-Fulfillment</span>
+            </div>
+            <div class="roi-stat-row" id="roi-kpis"></div>
+            <div class="roi-chart-box" id="roi-chart"></div>
+            <div id="roi-comparison-table" class="table-wrap mt-10"></div>
+          </div>
+
+          <div class="flat-panel">
+            <div class="dock-head">
+              <span class="dock-label">Architecture &amp; Monetization Inputs</span>
+            </div>
+            <form id="roi-form" class="ops-form">
+              <label class="f-group">
+                <div class="slider-meta"><span class="f-label">Shared Dataset</span><span class="mono-amber" id="roi-tb-val">12 TB</span></div>
+                <input id="roi-tb" type="range" min="2" max="100" step="2" value="12" class="topo-range" />
+              </label>
+              <label class="f-group">
+                <div class="slider-meta"><span class="f-label">Ecosystem Partners</span><span class="mono-amber" id="roi-partners-val">6 partners</span></div>
+                <input id="roi-partners" type="range" min="1" max="30" step="1" value="6" class="topo-range" />
+              </label>
+              <label class="f-group">
+                <div class="slider-meta"><span class="f-label">Daily Syncs</span><span class="mono-amber" id="roi-syncs-val">4x / day</span></div>
+                <input id="roi-syncs" type="range" min="1" max="12" step="1" value="4" class="topo-range" />
+              </label>
+              <label class="f-group">
+                <div class="slider-meta"><span class="f-label">Marketplace Monthly Fee</span><span class="mono-amber" id="roi-price-val">US$ 4,500/mo</span></div>
+                <input id="roi-price" type="range" min="1500" max="15000" step="500" value="4500" class="topo-range" />
+              </label>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DEPLOY PACK -->
+      <section id="view-deploy" class="view-pane" aria-label="Snowsight Clean Room Pack">
+        <div class="flat-panel">
+          <div class="dock-head">
+            <div>
+              <span class="dock-label">Snowflake Data Clean Room &amp; Native App Production Pack</span>
+              <div class="mono-muted" id="deploy-meta"></div>
+            </div>
+            <button id="copy-deploy-btn" class="topo-btn topo-btn-accent" type="button">Copy Active File</button>
+          </div>
+          <div class="preset-row" id="deploy-tabs"></div>
+          <pre class="deploy-pre"><code id="deploy-code-view"></code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: CORTEX LGPD CLEAN ROOM ADVISOR -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="advisor-drawer" class="slide-drawer hidden" aria-label="Cortex LGPD Advisor">
+    <div class="drawer-head">
+      <div>
+        <span class="mono-muted">ZERO-TRUST ENCLAVE GUARDRAIL</span>
+        <h2 class="drawer-title">Cortex Clean Room Advisor</h2>
+      </div>
+      <button type="button" class="topo-icon-btn" id="close-advisor-drawer" aria-label="Close advisor">
+        <span class="btn-icon" data-icon="x"></span>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <label class="f-group">
+        <span class="f-label">Model</span>
+        <select id="model-select" class="f-input">
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+        </select>
+      </label>
+      <div class="preset-row" id="advisor-presets"></div>
+      <form id="advisor-form" class="ops-form">
+        <input id="advisor-input" type="text" class="f-input" placeholder="Ask an enclave question or test PII refusal..." />
+        <button type="submit" id="advisor-submit" class="topo-btn topo-btn-primary full-width">Execute Enclave Query</button>
+      </form>
+      <div id="advisor-output" class="advisor-well hidden"></div>
+    </div>
+  </aside>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

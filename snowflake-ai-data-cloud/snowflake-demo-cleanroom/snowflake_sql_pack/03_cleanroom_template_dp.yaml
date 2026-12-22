@@ -1,0 +1,26 @@
+# Step 3: Approved Clean Room Analysis Template Specification
+api_version: 2.0.0
+spec_type: template
+name: CLOSED_LOOP_RETAIL_MEDIA_ROAS_DP
+type: sql_analysis
+description: Closed-loop Retail Media ROAS joining GCP Ad Impressions with AWS Card Spend under k>=50 and DP.
+parameters:
+  - name: k_anonymity_min
+    type: integer
+    default: 50
+    min: 20
+  - name: dp_epsilon
+    type: float
+    default: 1.0
+    max: 3.0
+template: |
+  SELECT
+    c.campaign_channel,
+    COUNT(DISTINCT p.cpf_sha256) AS matched_users,
+    ROUND(SUM(c.ad_cost_brl), 2) AS ad_spend_brl,
+    ROUND(SUM(t.tx_amount_brl), 2) AS attributed_spend_brl
+  FROM {{ source_table[0] }} p
+  JOIN {{ my_table[0] }} c ON p.cpf_sha256 = c.cpf_sha256
+  JOIN {{ source_table[1] }} t ON p.cpf_sha256 = t.cpf_sha256
+  GROUP BY c.campaign_channel
+  HAVING COUNT(DISTINCT p.cpf_sha256) >= {{ k_anonymity_min }}

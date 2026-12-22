@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: guilherme-lira-portfolio
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: BIND_HOST
+        value: "0.0.0.0"
+      - key: ALLOW_HF_IFRAME
+        value: "0"
