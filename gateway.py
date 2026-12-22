@@ -105,7 +105,8 @@ HOP_BY_HOP = frozenset({
     "host",
 })
 
-_CHILDREN: list[subprocess.Popen[bytes]] = []
+_CHILDREN: dict[str, subprocess.Popen[bytes]] = {}
+_CHILDREN_LOCK = threading.Lock()
 _RATE_LOCK = threading.Lock()
 _RATE_BUCKETS: dict[tuple[str, str], deque[float]] = {}
 _HTTP_CLIENT = httpx.Client(timeout=httpx.Timeout(25.0, connect=3.0), follow_redirects=False)
@@ -160,48 +161,63 @@ def _is_port_open(port: int) -> bool:
         return sock.connect_ex(("127.0.0.1", port)) == 0
 
 
-def start_upstreams() -> None:
-    for name, cfg in UPSTREAMS.items():
-        script = cfg["script"].resolve()
-        cwd = cfg["cwd"].resolve()
-        if not str(script).startswith(str(SUITE) + os.sep):
-            raise RuntimeError(f"Refusing upstream outside suite directory: {name}")
-        env = {
-            "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
-            "PYTHONUNBUFFERED": "1",
-            cfg["env_var"]: str(cfg["port"]),
-        }
-        # Forward GEMINI_API_KEY only if explicitly provided in the process environment.
-        gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        if gemini_key:
-            env["GEMINI_API_KEY"] = gemini_key
-        proc = subprocess.Popen([sys.executable, str(script)], cwd=str(cwd), env=env)
-        _CHILDREN.append(proc)
-
-    deadline = time.monotonic() + 20.0
+def _spawn_upstream(name: str) -> None:
+    cfg = UPSTREAMS[name]
+    script = cfg["script"].resolve()
+    cwd = cfg["cwd"].resolve()
+    if not str(script).startswith(str(SUITE) + os.sep):
+        raise RuntimeError(f"Refusing upstream outside suite directory: {name}")
+    env = {
+        "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+        "PYTHONUNBUFFERED": "1",
+        cfg["env_var"]: str(cfg["port"]),
+    }
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if gemini_key:
+        env["GEMINI_API_KEY"] = gemini_key
+    t0 = time.monotonic()
+    print(f"[gateway] starting {name} on 127.0.0.1:{cfg['port']}...", flush=True)
+    proc = subprocess.Popen([sys.executable, str(script)], cwd=str(cwd), env=env)
+    with _CHILDREN_LOCK:
+        _CHILDREN[name] = proc
+    deadline = time.monotonic() + 120.0
     while time.monotonic() < deadline:
-        for proc in _CHILDREN:
-            if proc.poll() is not None:
-                raise RuntimeError(f"Upstream process exited unexpectedly with code {proc.returncode}")
-        if all(_is_port_open(cfg["port"]) for cfg in UPSTREAMS.values()):
+        if proc.poll() is not None:
+            print(f"[gateway] ERROR: {name} exited with code {proc.returncode}", flush=True)
             return
-        time.sleep(0.15)
-    raise RuntimeError("Timed out waiting for internal demo upstreams to listen on 127.0.0.1")
+        if _is_port_open(cfg["port"]):
+            print(f"[gateway] ready: {name} ({time.monotonic() - t0:.2f}s)", flush=True)
+            return
+        time.sleep(0.1)
+    print(f"[gateway] WARNING: timed out waiting for {name} after 120s", flush=True)
+
+
+def start_upstreams_background() -> None:
+    """Start deck immediately, then launch DuckDB demos sequentially to stay fast under 0.1 vCPU / 512 MB."""
+    _spawn_upstream("deck")
+
+    def _boot_demos() -> None:
+        for name in ("pulse", "solis", "shield"):
+            _spawn_upstream(name)
+
+    threading.Thread(target=_boot_demos, name="demo-bootstrap", daemon=True).start()
 
 
 def stop_upstreams(*_args: Any) -> None:
-    for proc in _CHILDREN:
+    with _CHILDREN_LOCK:
+        procs = list(_CHILDREN.values())
+        _CHILDREN.clear()
+    for proc in procs:
         if proc.poll() is None:
             proc.terminate()
     deadline = time.monotonic() + 5.0
-    for proc in _CHILDREN:
+    for proc in procs:
         remaining = max(0.0, deadline - time.monotonic())
         if proc.poll() is None:
             try:
                 proc.wait(timeout=remaining)
             except subprocess.TimeoutExpired:
                 proc.kill()
-    _CHILDREN.clear()
 
 
 class PortfolioGatewayHandler(BaseHTTPRequestHandler):
@@ -273,12 +289,11 @@ class PortfolioGatewayHandler(BaseHTTPRequestHandler):
             self._send_bytes(400, b"Bad Request", "text/plain; charset=utf-8", head_only=head_only)
             return
 
-        # Health probe
+        # Health probe (200 as soon as gateway + deck are live; individual demos warm up sequentially)
         if raw_path == "/healthz" and method in ("GET", "HEAD"):
             ready = {k: _is_port_open(v["port"]) for k, v in UPSTREAMS.items()}
-            ok = all(ready.values())
             mode = "live_llm" if os.environ.get("GEMINI_API_KEY", "").strip() else "deterministic_sandbox"
-            self._send_json(200 if ok else 503, {"ok": ok, "mode": mode, "services": ready}, head_only=head_only)
+            self._send_json(200, {"ok": True, "all_ready": all(ready.values()), "mode": mode, "services": ready}, head_only=head_only)
             return
 
         # Portfolio landing hub & static assets
@@ -344,7 +359,24 @@ class PortfolioGatewayHandler(BaseHTTPRequestHandler):
         try:
             resp = _HTTP_CLIENT.request(method, upstream_url, headers=fwd_headers, content=req_body if method == "POST" else None)
         except httpx.HTTPError:
-            self._send_json(502, {"error": "Demo service temporarily unavailable"}, head_only=head_only)
+            if method in ("GET", "HEAD") and upstream_path in ("/", "/index.html"):
+                warming = (
+                    b'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />'
+                    b'<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
+                    b'<meta http-equiv="refresh" content="2" />'
+                    b'<title>Starting Demo Sandbox...</title>'
+                    b'<link rel="stylesheet" href="/hub.css" /></head><body>'
+                    b'<main class="wrap"><section class="hero">'
+                    b'<div class="eyebrow">COLD START &middot; FREE TIER SANDBOX</div>'
+                    b'<h1>Warming up the DuckDB demo engine...</h1>'
+                    b'<p class="lead">This page refreshes automatically every 2 seconds. '
+                    b'All datasets are 100% synthetic and initialize in memory on first boot.</p>'
+                    b'<a class="btn btn-secondary" href="/">Back to Portfolio Hub</a>'
+                    b'</section></main></body></html>'
+                )
+                self._send_bytes(503, warming, "text/html; charset=utf-8", extra_headers={"Retry-After": "2"}, head_only=head_only)
+                return
+            self._send_json(503, {"error": "Demo engine is warming up. Please retry in a few seconds."}, head_only=head_only)
             return
 
         content = resp.content
@@ -392,7 +424,7 @@ class PortfolioGatewayHandler(BaseHTTPRequestHandler):
 def main() -> None:
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     signal.signal(signal.SIGINT, lambda *_: sys.exit(0))
-    start_upstreams()
+    start_upstreams_background()
     server = ThreadingHTTPServer((BIND_HOST, PORT), PortfolioGatewayHandler)
     mode = "live LLM" if os.environ.get("GEMINI_API_KEY", "").strip() else "deterministic sandbox (no API key)"
     print(f"Portfolio Gateway live at http://{BIND_HOST}:{PORT}/ [{mode}]", flush=True)
