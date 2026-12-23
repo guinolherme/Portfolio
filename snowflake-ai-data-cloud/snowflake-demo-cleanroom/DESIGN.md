@@ -1,6 +1,6 @@
 # DESIGN.md - SnowShield Clean Room & Data Monetization (Snowflake AI Data Cloud Executive Demo #3)
 
-**Standard:** Cloud Space Gold Standard (2026 Anti-Slop Governance) fused with Architectural Privacy-Blueprint & Dual-Party Enclave Visual DNA.
+**Standard:** Executive Briefing Demo Standard fused with Architectural Privacy-Blueprint & Dual-Party Enclave Visual DNA.
 **Suite Continuity:** Companion to Demo #1 (`SnowPulse Intelligence`, Dark Arctic Frost) and Demo #2 (`SnowFlow Retail`, Daylight Editorial Frost). Preserves identical typography (`Plus Jakarta Sans` + `JetBrains Mono`), `1px` hairline drafting discipline, `tabular-nums`, crisp Lucide-style SVGs, and spring motion, while introducing a **Deep Teal-Obsidian Dual-Party Blueprint** palette that visually separates **Party A (Bank / AWS)** and **Party B (Retail-Media / GCP)** converging into a sealed **Snowflake Clean Room Enclave**.
 **Target Viewport:** 1440x900 / 1920x1080 Kiosk & Executive Laptop (responsive down to 1200px, zero horizontal overflow, single-line top command rail).
 

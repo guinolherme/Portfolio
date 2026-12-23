@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GraphGuard - W3C SHACL Compliance Explorer | Helios Grid Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-left">
+      <a class="back-link" href="../">&larr; Portfolio Hub</a>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">GraphGuard</h1>
+          <p class="brand-sub">Helios Grid Logistics // W3C SHACL Explorer</p>
+        </div>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="score-readout" id="score-readout" aria-live="polite">
+        <span class="score-label">Compliance</span>
+        <span class="score-value" id="score-value">54%</span>
+        <span class="score-meta" id="score-meta">4 open violations</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-export">JSON-LD Report</button>
+      <button type="button" class="btn btn-secondary" id="btn-reset">Reset Graph</button>
+      <button type="button" class="btn btn-primary" id="btn-validate">Run SHACL Validator</button>
+    </div>
+  </header>
+
+  <div class="notice-bar">
+    <span class="notice-tag">SYNTHETIC SANDBOX</span>
+    <p>Clean-room demonstration of W3C SHACL constraint validation over a fictional solar grid logistics graph. 100% client-side deterministic engine - zero external database or API key required.</p>
+    <span class="notice-stamp" id="last-validated">Evaluated: ready</span>
+  </div>
+
+  <main class="workbench">
+    <aside class="rail rail-left" aria-label="SHACL shape constraints">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>SHACL Shapes</h2>
+          <span class="count-chip" id="rules-count">4 active</span>
+        </div>
+        <p class="panel-hint">Toggle constraints or select a shape to inspect its Turtle specification.</p>
+        <div class="rules-list" id="rules-list"></div>
+      </section>
+
+      <section class="panel panel-turtle">
+        <div class="panel-head">
+          <h2>Shape Definition</h2>
+          <span class="mono-tag" id="selected-shape-tag">TTL</span>
+        </div>
+        <pre class="code-block" id="shape-turtle"></pre>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Entity Filter</h2>
+        </div>
+        <div class="filter-pills" id="type-filters"></div>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="Interactive knowledge graph">
+      <div class="canvas-card">
+        <div class="canvas-toolbar">
+          <div class="canvas-title">
+            <span class="mono-tag">GRAPH // HG-NE-2026</span>
+            <span>Regional Solar Grid &amp; Freight Topology</span>
+          </div>
+          <div class="legend" aria-label="Graph legend">
+            <span class="legend-item"><span class="dot dot-ok"></span>Compliant</span>
+            <span class="legend-item"><span class="dot dot-err"></span>Violation</span>
+            <span class="legend-item"><span class="dot dot-sel"></span>Selected</span>
+          </div>
+        </div>
+        <div class="svg-wrap" id="svg-wrap">
+          <svg id="graph-svg" viewBox="0 0 960 460" role="img" aria-label="Helios Grid Logistics RDF knowledge graph"></svg>
+        </div>
+        <div class="canvas-foot">
+          <span id="graph-stats">13 nodes - 11 RDF predicates</span>
+          <span>Click any node or edge to inspect triples and remediations</span>
+        </div>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" id="tab-violations" role="tab" aria-selected="true">Validation Report (<span id="tab-violations-count">0</span>)</button>
+          <button type="button" class="tab-btn" id="tab-triples" role="tab" aria-selected="false">RDF Triples (<span id="tab-triples-count">0</span>)</button>
+          <button type="button" class="tab-btn" id="tab-audit" role="tab" aria-selected="false">Remediation Log (<span id="tab-audit-count">0</span>)</button>
+        </div>
+        <div class="ledger-body" id="ledger-body"></div>
+      </div>
+    </section>
+
+    <aside class="rail rail-right" aria-label="Node inspector and remediation">
+      <section class="panel inspector-panel" id="inspector-panel">
+        <div class="panel-head">
+          <h2>Entity Inspector</h2>
+          <span class="status-badge" id="inspector-status">Select node</span>
+        </div>
+        <div id="inspector-content"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop is-hidden" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="export-title">SHACL Validation Report (JSON-LD)</h2>
+          <p class="modal-sub">Generated live from the active synthetic graph state</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-json">Copy JSON</button>
+          <button type="button" class="btn btn-secondary" id="btn-close-modal">Close</button>
+        </div>
+      </div>
+      <pre class="code-block code-modal" id="export-json"></pre>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

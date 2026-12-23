@@ -1,6 +1,6 @@
 # DESIGN.md - SnowPulse Intelligence (Snowflake AI Data Cloud Executive Demo)
 
-**Standard:** Cloud Space Gold Standard (2026 Anti-Slop Governance) fused with Snowflake Snowsight & CoWork Visual DNA.
+**Standard:** Executive Briefing Demo Standard fused with Snowflake Snowsight & CoWork Visual DNA.
 **Target Viewport:** 1440x900 / 1920x1080 Kiosk & Executive Laptop (responsive down to 1200px with zero horizontal overflow or vertical viewport clipping).
 
 ---

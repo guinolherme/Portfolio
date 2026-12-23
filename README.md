@@ -30,6 +30,29 @@ A public, clickable portfolio of interactive enterprise pre-sales prototypes, ex
 
 ---
 
+## Personal & Applied AI Prototypes (4 Static Clean-Room Apps)
+
+All four apps below are pure static HTML/CSS/JS sandboxes served directly by `gateway.py` (zero extra backend processes, zero extra runtime dependencies, ~0 MB extra RAM, and zero API keys). Each explores a distinct domain concept using 100% original code, assets, and synthetic data.
+
+| Route | Project | Domain (Synthetic) | Core Capabilities |
+| :--- | :--- | :--- | :--- |
+| `/psico/` | **PsicoGestao Sandbox** | Personal / HealthTech (PT-BR) | Hardened web sandbox of my personal clinical app; real browser Web Crypto API (`AES-GCM` 256-bit) with ephemeral in-memory key on synthetic notes, weekly schedule, SOAP helper, and light/dark mode |
+| `/graph/` | **GraphGuard** | Knowledge Graphs - Helios Grid Logistics | W3C SHACL compliance explorer over a fictional solar grid logistics graph, toggleable Turtle shapes, interactive SVG topology, 1-click remediations, and JSON-LD validation report |
+| `/briefings/` | **BriefingOps** | Executive Ops - Fictional B2B SaaS | 4-stage Kanban (`Discovery -> Prep -> Ready -> Delivered`), clickable 4-asset readiness checklists, synced speaker confirmation matrix, CSAT/hours KPIs, and JSON Context Pack generator |
+| `/atelier/` | **Atelier Lens** | Retail Clienteling - Atelier Lumina | Editorial lookbook with original synthetic studio imagery, deterministic style curator, interactive Total Look basket with colorway swaps, copyable clienteling notes, and ticket uplift simulator |
+
+### Visual Preview
+
+| PsicoGestao Sandbox (HealthTech) | GraphGuard (W3C SHACL) |
+| :---: | :---: |
+| ![PsicoGestao Sandbox](docs/screenshots/app_psico.png) | ![GraphGuard](docs/screenshots/app_graph.png) |
+
+| BriefingOps (Executive Ops) | Atelier Lens (Retail Styling) |
+| :---: | :---: |
+| ![BriefingOps](docs/screenshots/app_briefings.png) | ![Atelier Lens](docs/screenshots/app_atelier.png) |
+
+---
+
 ## Architecture Overview
 
 A single Python gateway (`gateway.py`) supervises all 4 local apps on internal `127.0.0.1` ports and routes traffic through a strict path-prefix allow-list, rate limiter, and OWASP security headers:
@@ -44,6 +67,10 @@ gateway.py (single port: 8080 local | $PORT on Render | 7860 on HF Spaces)
   |-- /solis/*     -> 127.0.0.1:18796  snowflake-demo-retail   (DuckDB 1.5.2 + Holt-Winters ML)
   |-- /shield/*    -> 127.0.0.1:18797  snowflake-demo-cleanroom(DuckDB 1.5.2 + Laplace DP & Firewall)
   |-- /deck/*      -> 127.0.0.1:18798  deck                    (11-slide HTML keynote + PDF)
+  |-- /psico/*     -> apps/psico/      (static HTML/CSS/JS, Web Crypto AES-GCM 256-bit)
+  |-- /graph/*     -> apps/graph/      (static HTML/CSS/JS, W3C SHACL validator)
+  |-- /briefings/* -> apps/briefings/  (static HTML/CSS/JS, executive Kanban & Context Pack)
+  |-- /atelier/*   -> apps/atelier/    (static HTML/CSS/JS, lookbook & ROI simulator)
   `-- /healthz     -> JSON health probe
 ```
 
@@ -95,6 +122,11 @@ Portfolio/
 |-- requirements.txt            # duckdb==1.5.2, httpx==0.28.1
 |-- run.sh                      # One-command local launcher
 |-- hub/                        # Landing page HTML/CSS (strict CSP, zero inline scripts)
+|-- apps/                       # 4 static clean-room prototypes (strict CSP, zero backend)
+|   |-- psico/                  # PsicoGestao Sandbox (Web Crypto AES-GCM)
+|   |-- graph/                  # GraphGuard (W3C SHACL Explorer)
+|   |-- briefings/              # BriefingOps (Executive Program Console)
+|   `-- atelier/                # Atelier Lens (Retail Lookbook Studio)
 |-- docs/screenshots/           # Preview screenshots
 `-- snowflake-ai-data-cloud/
     |-- snowflake-demo/         # SnowPulse Intelligence (FSI)

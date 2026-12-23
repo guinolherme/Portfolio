@@ -2,7 +2,7 @@
 
 **Authors:** Solutions Architect + AI Architect Specification  
 **Target Audience:** Snowflake Brazil Senior SE Hiring Team, Technical Panel, Executive Leadership (VP / Field CTO), and Enterprise FSI / GTM Buyers  
-**Core Thesis:** Demonstrate live, zero-data-movement Enterprise AI over governed structured + unstructured + semi-structured data, combining Snowflake's 2026 flagship stack (**Snowflake CoWork / Intelligence**, **Cortex Agents**, **Cortex Analyst**, **Cortex Search**, **Horizon Catalog**, **Apache Iceberg**, **Openflow / VARIANT Ingestion**, and **Snow on Snow**) with Cloud Space executive demo craft.
+**Core Thesis:** Demonstrate live, zero-data-movement Enterprise AI over governed structured + unstructured + semi-structured data, combining Snowflake's 2026 flagship stack (**Snowflake CoWork / Intelligence**, **Cortex Agents**, **Cortex Analyst**, **Cortex Search**, **Horizon Catalog**, **Apache Iceberg**, **Openflow / VARIANT Ingestion**, and **Snow on Snow**) with executive briefing demo craft.
 
 ---
 

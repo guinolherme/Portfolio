@@ -12,7 +12,7 @@ Exposes:
   - POST /api/rag/upload-doc     -> Secure in-memory .txt/.md policy upload into live Cortex Search
   - GET  /api/rag/docs           -> List indexed policy corpus chunks
   - GET  /api/deploy-pack        -> Production Snowsight SQL / Semantic YAML / Streamlit files
-  - POST /api/session/reset      -> Cloud Space Kiosk Session Reset
+  - POST /api/session/reset      -> Kiosk Session Reset
 
 TODO(security): Scoped intentionally as a single-user localhost (127.0.0.1) interactive
 demo workstation. For multi-tenant production deployment, add OAuth2/OIDC authentication,

@@ -8,6 +8,10 @@ Serves Guilherme Lira's interactive demos and executive deck behind a single HTT
   - /solis/         -> Solis Ops Ledger (Omnichannel Retail / ML & AISQL)
   - /shield/        -> SnowShield Enclave (Cross-Cloud Clean Room / AWS x GCP)
   - /deck/          -> 11-Slide Interactive Executive Deck + PDF download
+  - /psico/         -> PsicoGestao (static clinical sandbox, Web Crypto AES-GCM)
+  - /graph/         -> GraphGuard (static W3C SHACL knowledge graph explorer)
+  - /briefings/     -> BriefingOps (static executive briefing program console)
+  - /atelier/       -> Atelier Lens (static retail lookbook & styling studio)
   - /healthz        -> Liveness probe (200 JSON when all upstreams are ready)
 
 Security posture:
@@ -50,6 +54,7 @@ import httpx
 ROOT = Path(__file__).resolve().parent
 SUITE = ROOT / "snowflake-ai-data-cloud"
 HUB_DIR = ROOT / "hub"
+APPS_DIR = ROOT / "apps"
 SHOTS_DIR = ROOT / "docs" / "screenshots"
 
 # Default strictly to 127.0.0.1; container runtimes override via BIND_HOST=0.0.0.0.
@@ -86,11 +91,35 @@ UPSTREAMS: dict[str, dict[str, Any]] = {
     },
 }
 
+STATIC_APPS = frozenset({
+    "psico",
+    "graph",
+    "briefings",
+    "atelier",
+})
+
+STATIC_EXTS: dict[str, str] = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".webp": "image/webp",
+}
+
+MOUNT_SLUGS = frozenset(UPSTREAMS) | STATIC_APPS
+
 ALLOWED_SHOTS = frozenset({
     "demo1_main.png",
     "demo2_ledger.png",
     "demo2_drawer.png",
     "demo3_topology.png",
+    "app_psico.png",
+    "app_graph.png",
+    "app_briefings.png",
+    "app_atelier.png",
 })
 
 HOP_BY_HOP = frozenset({
@@ -149,6 +178,21 @@ def _hub_csp() -> str:
         "style-src 'self' https://fonts.googleapis.com; "
         "font-src 'self' https://fonts.gstatic.com; "
         "img-src 'self' data:; "
+        "object-src 'none'; "
+        "base-uri 'self'; "
+        f"{frame_anc};"
+    )
+
+
+def _static_app_csp() -> str:
+    frame_anc, _ = _frame_policy()
+    return (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data:; "
+        "connect-src 'self'; "
         "object-src 'none'; "
         "base-uri 'self'; "
         f"{frame_anc};"
@@ -274,6 +318,38 @@ class PortfolioGatewayHandler(BaseHTTPRequestHandler):
             return
         self._send_bytes(200, candidate.read_bytes(), content_type, head_only=head_only)
 
+    def _serve_static_app_file(self, slug: str, remainder: str, head_only: bool) -> None:
+        if slug not in STATIC_APPS:
+            self._send_bytes(404, b"Not Found", "text/plain; charset=utf-8", head_only=head_only)
+            return
+        rel = remainder or "index.html"
+        if rel.endswith("/"):
+            rel += "index.html"
+        if "\x00" in rel or "\\" in rel or rel.startswith("/"):
+            self._send_bytes(400, b"Bad Request", "text/plain; charset=utf-8", head_only=head_only)
+            return
+        segments = [seg for seg in rel.split("/") if seg]
+        if not segments or any(seg in (".", "..") for seg in segments):
+            self._send_bytes(400, b"Bad Request", "text/plain; charset=utf-8", head_only=head_only)
+            return
+        app_root = os.path.realpath(str(APPS_DIR / slug))
+        candidate = os.path.realpath(os.path.join(app_root, *segments))
+        if not candidate.startswith(app_root + os.sep) or not os.path.isfile(candidate):
+            self._send_bytes(404, b"Not Found", "text/plain; charset=utf-8", head_only=head_only)
+            return
+        ext = Path(candidate).suffix.lower()
+        content_type = STATIC_EXTS.get(ext)
+        if content_type is None:
+            self._send_bytes(404, b"Not Found", "text/plain; charset=utf-8", head_only=head_only)
+            return
+        self._send_bytes(
+            200,
+            Path(candidate).read_bytes(),
+            content_type,
+            csp=_static_app_csp(),
+            head_only=head_only,
+        )
+
     def _handle(self, method: str) -> None:
         head_only = method == "HEAD"
         if not _check_rate_limit(self._client_ip(), method):
@@ -293,7 +369,17 @@ class PortfolioGatewayHandler(BaseHTTPRequestHandler):
         if raw_path == "/healthz" and method in ("GET", "HEAD"):
             ready = {k: _is_port_open(v["port"]) for k, v in UPSTREAMS.items()}
             mode = "live_llm" if os.environ.get("GEMINI_API_KEY", "").strip() else "deterministic_sandbox"
-            self._send_json(200, {"ok": True, "all_ready": all(ready.values()), "mode": mode, "services": ready}, head_only=head_only)
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "all_ready": all(ready.values()),
+                    "mode": mode,
+                    "services": ready,
+                    "static_apps": sorted(STATIC_APPS),
+                },
+                head_only=head_only,
+            )
             return
 
         # Portfolio landing hub & static assets
@@ -316,14 +402,34 @@ class PortfolioGatewayHandler(BaseHTTPRequestHandler):
             return
 
         # Exact trailing-slash redirect for allow-listed app mount points (zero open redirect)
-        if raw_path in ("/pulse", "/solis", "/shield", "/deck") and method in ("GET", "HEAD"):
-            target = raw_path + "/"
-            self._send_bytes(301, b"", "text/plain; charset=utf-8", extra_headers={"Location": target}, head_only=True)
+        bare_slug = raw_path[1:] if raw_path.startswith("/") and "/" not in raw_path[1:] else ""
+        if bare_slug in MOUNT_SLUGS and method in ("GET", "HEAD"):
+            self._send_bytes(
+                301,
+                b"",
+                "text/plain; charset=utf-8",
+                extra_headers={"Location": f"/{bare_slug}/"},
+                head_only=True,
+            )
+            return
+
+        stripped = raw_path.lstrip("/")
+        slug, _, remainder = stripped.partition("/")
+
+        # Route static clean-room portfolio apps (zero extra runtime processes / RAM)
+        if slug in STATIC_APPS:
+            if method not in ("GET", "HEAD"):
+                self._send_bytes(
+                    405,
+                    b"Method Not Allowed",
+                    "text/plain; charset=utf-8",
+                    extra_headers={"Allow": "GET, HEAD"},
+                )
+                return
+            self._serve_static_app_file(slug, remainder, head_only)
             return
 
         # Route to allow-listed internal 127.0.0.1 upstream
-        stripped = raw_path.lstrip("/")
-        slug, _, remainder = stripped.partition("/")
         cfg = UPSTREAMS.get(slug)
         if cfg is None:
             self._send_bytes(404, b"Not Found", "text/plain; charset=utf-8", head_only=head_only)

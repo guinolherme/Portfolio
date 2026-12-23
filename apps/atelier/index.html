@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Lens - Retail Lookbook &amp; Styling Studio | Atelier Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="back-link" href="../">&larr; Portfolio Hub</a>
+    <div class="wordmark">
+      <span class="wordmark-title">Atelier Lumina</span>
+      <span class="wordmark-sub">Atelier Lens &middot; Edition 04</span>
+    </div>
+    <div class="masthead-actions">
+      <a class="nav-btn" href="#impact-simulator">Ticket Simulator</a>
+      <button type="button" class="nav-btn" id="btn-reset">Reset Studio</button>
+    </div>
+  </header>
+
+  <div class="notice">
+    <span class="notice-badge">SYNTHETIC LOOKBOOK</span>
+    <p>Original fictional brand &amp; editorial studio imagery. Deterministic client-side styling curator and unit-economics model - no webcam, customer photos, or image-generation API key required in this public sandbox.</p>
+  </div>
+
+  <main class="page">
+    <section class="studio-grid" aria-label="Editorial styling studio">
+      <div class="gallery-col">
+        <figure class="hero-frame">
+          <img id="hero-image" src="./assets/look_executive.jpg" alt="Atelier Lumina curated editorial look">
+          <figcaption class="hero-overlay">
+            <span class="overlay-index" id="hero-index">LOOK 01 / 03</span>
+            <span class="overlay-score" id="hero-score">98% Match</span>
+          </figcaption>
+        </figure>
+        <div class="thumb-strip" id="thumb-strip" aria-label="Select editorial look"></div>
+      </div>
+
+      <div class="editor-col">
+        <section class="curator-box" aria-label="Deterministic style curator">
+          <div class="section-eyebrow">
+            <span>01 / Style Curator</span>
+            <span class="mono-note" id="curator-rationale">Balanced for formal tailored briefings.</span>
+          </div>
+          <div class="filter-rows">
+            <div class="filter-row">
+              <span class="filter-label">Occasion</span>
+              <div class="chip-group" id="chips-occasion"></div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-label">Climate</span>
+              <div class="chip-group" id="chips-climate"></div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-label">Palette</span>
+              <div class="chip-group" id="chips-palette"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="look-header">
+          <div class="look-kicker">
+            <span id="look-season">TAILORING &middot; EDITION 04</span>
+            <span id="look-code">LOOK-01</span>
+          </div>
+          <h1 id="look-title">The Boardroom Edit</h1>
+          <p class="look-copy" id="look-copy"></p>
+          <div class="fabric-row" id="look-fabrics"></div>
+        </section>
+
+        <section class="breakdown" aria-label="Total look item breakdown">
+          <div class="breakdown-head">
+            <h2>Total Look Breakdown</h2>
+            <div class="swap-wrap">
+              <span class="swap-label" id="swap-label">Hero tone:</span>
+              <div class="chip-group" id="tone-chips"></div>
+            </div>
+          </div>
+          <div class="item-list" id="item-list"></div>
+
+          <div class="basket-bar">
+            <div class="basket-stats">
+              <span class="basket-count" id="basket-count">4 of 4 pieces selected</span>
+              <span class="basket-upt" id="basket-upt">UPT: 4.0 vs 1.8 single-SKU avg</span>
+            </div>
+            <div class="basket-total-wrap">
+              <span class="basket-tag" id="basket-tag">Full-look edit (-10%)</span>
+              <span class="basket-total" id="basket-total">R$ 4.257</span>
+            </div>
+          </div>
+
+          <div class="basket-actions">
+            <button type="button" class="btn btn-primary" id="btn-save-brief">Generate Clienteling Note</button>
+            <button type="button" class="btn btn-outline" id="btn-select-all">Select Full Look</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="saved-section" id="saved-section" aria-label="Saved clienteling edits">
+      <div class="saved-head">
+        <span class="section-eyebrow-inline">02 / Session Shortlist</span>
+        <span class="mono-note" id="saved-count">0 saved edits</span>
+      </div>
+      <div class="saved-grid" id="saved-grid"></div>
+    </section>
+
+    <section class="impact-section" id="impact-simulator" aria-label="Retail ticket uplift simulator">
+      <div class="impact-intro">
+        <span class="section-eyebrow-inline">03 / Commercial Impact Model</span>
+        <h2>Average Ticket Uplift &amp; Attach-Rate Simulator</h2>
+        <p>Guided Total Look clienteling helps store advisors and digital shoppers move from isolated single-SKU purchases to cohesive multi-piece baskets. Adjust the illustrative assumptions below to test revenue sensitivity.</p>
+      </div>
+
+      <div class="impact-grid">
+        <div class="sliders-col">
+          <label class="slider-field">
+            <div class="slider-top">
+              <span>Monthly Assisted Sessions</span>
+              <strong id="val-sessions">4,000</strong>
+            </div>
+            <input type="range" id="in-sessions" min="500" max="15000" step="250" value="4000">
+          </label>
+
+          <label class="slider-field">
+            <div class="slider-top">
+              <span>Baseline Average Ticket (R$)</span>
+              <strong id="val-ticket">R$ 680</strong>
+            </div>
+            <input type="range" id="in-ticket" min="300" max="1800" step="20" value="680">
+          </label>
+
+          <label class="slider-field">
+            <div class="slider-top">
+              <span>Assisted Conversion Rate (%)</span>
+              <strong id="val-conv">22%</strong>
+            </div>
+            <input type="range" id="in-conv" min="8" max="40" step="1" value="22">
+          </label>
+
+          <label class="slider-field">
+            <div class="slider-top">
+              <span>Total-Look Ticket Uplift (%)</span>
+              <strong id="val-uplift">18%</strong>
+            </div>
+            <input type="range" id="in-uplift" min="5" max="40" step="1" value="18">
+          </label>
+        </div>
+
+        <div class="metrics-col">
+          <article class="metric-card">
+            <span class="metric-label">Projected Avg Ticket</span>
+            <div class="metric-num" id="out-ticket">R$ 802</div>
+            <span class="metric-sub" id="out-ticket-delta">+R$ 122 per converted basket</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Incremental Monthly Revenue</span>
+            <div class="metric-num is-accent" id="out-monthly">R$ 107.712</div>
+            <span class="metric-sub" id="out-orders">880 assisted orders / month</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Annualized Revenue Lift</span>
+            <div class="metric-num" id="out-annual">R$ 1.292.544</div>
+            <span class="metric-sub">Baseline vs Total-Look assisted</span>
+          </article>
+          <p class="metric-footnote">Illustrative deterministic calculation from user-selected assumptions - not a historical client benchmark or guarantee.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop is-hidden" id="note-modal" role="dialog" aria-modal="true" aria-labelledby="note-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="note-title">Clienteling Styling Note</h2>
+          <p class="modal-sub">Ready to copy into an advisor message or lookbook card (synthetic)</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-note">Copy Note</button>
+          <button type="button" class="btn btn-outline" id="btn-close-note">Close</button>
+        </div>
+      </div>
+      <pre class="note-pre" id="note-text"></pre>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

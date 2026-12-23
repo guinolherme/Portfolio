@@ -1,6 +1,6 @@
 # DESIGN.md - SnowFlow Retail & Margin Radar (Snowflake AI Data Cloud Executive Demo #2)
 
-**Standard:** Cloud Space Gold Standard (2026 Anti-Slop Governance) fused with Snowflake Snowsight Daylight Editorial DNA.
+**Standard:** Executive Briefing Demo Standard fused with Snowflake Snowsight Daylight Editorial DNA.
 **Suite Continuity:** Companion to Demo #1 (`SnowPulse Intelligence`, Dark Arctic Frost). Shares typography (`Plus Jakarta Sans` + `JetBrains Mono`), `1px` hairline structural rhythm, `tabular-nums` precision, zero-emoji Lucide SVG iconography, and spring motion physics, while shifting to a **Daylight Editorial Frost** default canvas and **Asymmetric Merchandising Split-Canvas** layout tailored to Retail & Omnichannel Operations.
 **Target Viewport:** 1440x900 / 1920x1080 Kiosk & Executive Laptop (responsive down to 1200px, zero horizontal overflow, single-line top command rail).
 

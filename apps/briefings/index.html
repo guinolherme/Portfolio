@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefingOps - Executive Program &amp; Readiness Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="../">&larr; Portfolio Hub</a>
+      <div class="brand">
+        <span class="brand-name">BriefingOps</span>
+        <span class="brand-tag">Executive Program Console</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="view-switch" role="tablist" aria-label="Console view">
+        <button type="button" class="switch-btn is-active" id="view-kanban" role="tab" aria-selected="true">Kanban Board</button>
+        <button type="button" class="switch-btn" id="view-speakers" role="tab" aria-selected="false">Speaker Matrix</button>
+      </div>
+      <select id="filter-vertical" class="control-input" aria-label="Filter by vertical">
+        <option value="All">All verticals</option>
+      </select>
+      <input type="search" id="filter-search" class="control-input" placeholder="Search account or lead..." aria-label="Search accounts">
+      <button type="button" class="btn btn-ghost" id="btn-reset">Reset Board</button>
+    </div>
+  </header>
+
+  <div class="banner">
+    <span class="banner-pill">CLEAN-ROOM SANDBOX</span>
+    <p>100% fictional B2B accounts, executive agendas, and speaker rosters. Interactive workflow state lives strictly in browser memory - no external backend or CRM connection.</p>
+  </div>
+
+  <main class="shell">
+    <section class="kpi-strip" aria-label="Program key metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Active Pipeline</span>
+        <div class="kpi-value" id="kpi-active">4</div>
+        <span class="kpi-sub" id="kpi-active-sub">6 total briefings in Q4</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">4-Asset Readiness</span>
+        <div class="kpi-value" id="kpi-readiness">71%</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-readiness-bar"></div></div>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Program CSAT</span>
+        <div class="kpi-value" id="kpi-csat">4.7 / 5.0</div>
+        <span class="kpi-sub" id="kpi-csat-sub">Based on delivered sessions</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Est. Prep Saved</span>
+        <div class="kpi-value" id="kpi-hours">38 hrs</div>
+        <span class="kpi-sub">Via standardized context packs</span>
+      </article>
+    </section>
+
+    <section id="section-kanban" class="kanban-grid" aria-label="Briefing stage board"></section>
+
+    <section id="section-speakers" class="speakers-panel is-hidden" aria-label="Speaker matrix">
+      <div class="speakers-head">
+        <div>
+          <h2>Executive Speaker Matrix</h2>
+          <p>Toggle confirmation status to update each briefing's 4-asset readiness bar automatically.</p>
+        </div>
+        <span class="mono-pill" id="speaker-summary">0 confirmed</span>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Speaker</th>
+              <th>Track Specialty</th>
+              <th>Account Briefing</th>
+              <th>Stage</th>
+              <th>Session Slot</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="speaker-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop is-hidden" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer is-hidden" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <span class="mono-pill" id="drawer-vertical">Vertical</span>
+        <h2 id="drawer-title">Account</h2>
+        <p class="drawer-meta" id="drawer-meta"></p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btn-close-drawer">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal-backdrop is-hidden" id="pack-modal" role="dialog" aria-modal="true" aria-labelledby="pack-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="pack-title">Context Pack JSON</h2>
+          <p class="modal-sub" id="pack-sub">Compiled from live briefing state</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-amber" id="btn-copy-pack">Copy JSON</button>
+          <button type="button" class="btn btn-ghost" id="btn-close-pack">Close</button>
+        </div>
+      </div>
+      <pre class="json-pre" id="pack-json"></pre>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
